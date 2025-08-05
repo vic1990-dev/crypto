@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Crypto Investment Platform</title>
+
+<style>
+/* ==== BASIC RESET ==== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0b0f1a;color:#fff;overflow-x:hidden}
+
+/* ==== TICKER ==== */
+.ticker-wrap{position:fixed;top:0;left:0;width:100%;background:rgba(15,15,30,0.9);overflow:hidden;white-space:nowrap;z-index:9999}
+.ticker{display:inline-block;animation:ticker 25s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.ticker span{display:inline-block;padding:0 2rem;font-size:1rem;color:#0ff}
+
+/* ==== NAVBAR ==== */
+nav{position:fixed;top:30px;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 40px;background:rgba(10,10,20,0.8);backdrop-filter:blur(6px);z-index:999}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold;transition:0.3s}
+nav a:hover{color:#0ff;text-shadow:0 0 10px #0ff}
+
+/* ==== HERO ==== */
+.hero{height:100vh;background:linear-gradient(135deg,rgba(0,255,255,0.1),rgba(255,0,255,0.1)),url('https://images.unsplash.com/photo-1640073684451-4e8d5a9e7c64') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.hero h1{font-size:3rem;text-shadow:0 0 20px #0ff}
+.hero p{margin-top:20px;font-size:1.2rem;max-width:600px}
+.hero button{margin-top:30px;padding:12px 24px;border:none;background:#0ff;color:#000;font-weight:bold;cursor:pointer;border-radius:8px;box-shadow:0 0 20px #0ff}
+
+/* ==== SECTIONS ==== */
+section{padding:80px 20px;text-align:center}
+section h2{color:#0ff;margin-bottom:20px}
+.ads,.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:rgba(20,20,35,0.9);padding:20px;border-radius:10px;box-shadow:0 0 15px rgba(0,255,255,0.4)}
+
+/* ==== DASHBOARD ==== */
+.dashboard{background:#111;padding:20px;margin-top:40px}
+.dashboard h2{color:#0ff;margin-bottom:20px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.1);text-align:left}
+.active-investments{margin-top:20px}
+
+/* ==== MODALS ==== */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:10000}
+.modal-content{background:#111;padding:20px;border-radius:10px;max-width:500px;width:90%;box-shadow:0 0 20px #0ff}
+
+/* ==== WHATSAPP BUTTON ==== */
+.whatsapp-float{position:fixed;width:60px;height:60px;bottom:20px;right:20px;background:#25d366;color:#fff;border-radius:50px;text-align:center;font-size:30px;box-shadow:0 0 15px rgba(37,211,102,0.8);z-index:10001;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+.hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #333;
+      margin: 4px 0;
+      transition: 0.4s;
+    }
+    @media (max-width: 768px) {
+      nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+      nav.show {
+        display: flex;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+</style>
+</head>
+<body>
+
+<!-- ==== CONFIG ==== -->
+<script>
+const ADMIN_EMAIL = "info.cryptoinvestmgt@gmail.com";
+const ADMIN_WHATSAPP = "+15089746676";
+</script>
+
+<!-- ==== TICKER ==== -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<!-- ==== NAVBAR ==== -->
+<nav>
+  <div class="logo"><a href="#home">CryptoInvest</a></div>
+  <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#ads">Ads</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#contact">Contact</a>
+    <a href="#" onclick="openModal('signupModal')">Signup</a>
+    <a href="#" onclick="openModal('loginModal')">Login</a>
+  </div>
+</nav>
+
+<!-- ==== HERO ==== -->
+<section class="hero" id="home">
+  <div>
+    <h1>Invest in Crypto Like a Pro</h1>
+    <p>Join our premium investment platform and grow your wealth with real-time market insights and expert plans.</p>
+    <button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Plans</button>
+  </div>
+</section>
+
+<!-- ==== ABOUT ==== -->
+<section id="about">
+  <h2>About Us</h2>
+  <p>We provide a secure, fast, and premium environment for crypto investments with real-time data and dedicated support.</p>
+</section>
+
+<!-- ==== ADS ==== -->
+<section id="ads">
+  <h2>Featured Ads</h2>
+  <div class="ads">
+    <div class="card">Livestock investment — Earn up to 15% ROI in 3 months.</div>
+    <div class="card">Forex trading partnership — High returns with expert traders.</div>
+  </div>
+</section>
+
+<!-- ==== BENEFITS ==== -->
+<section id="benefits">
+  <h2>Why Invest With Us?</h2>
+  <div class="benefits">
+    <div class="card">Secure Wallet Management</div>
+    <div class="card">24/7 Expert Support</div>
+    <div class="card">Diverse Investment Plans</div>
+  </div>
+</section>
+
+<!-- ==== PLANS ==== -->
+<section id="plans">
+  <h2>Investment Plans</h2>
+  <div class="ads">
+    <div class="card">
+      <h3>Starter Plan</h3>
+      <p>$100 - $999</p>
+      <button onclick="openModal('walletModal')">Invest Now</button>
+    </div>
+    <div class="card">
+      <h3>Pro Plan</h3>
+      <p>$1000 - $9999</p>
+      <button onclick="openModal('walletModal')">Invest Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==== DASHBOARD ==== -->
+<section class="dashboard">
+  <h2>Your Dashboard</h2>
+  <h3>Active Investments</h3>
+  <div class="active-investments">
+    <p>BTC Plan - $500 - ROI: +12%</p>
+    <p>ETH Plan - $1200 - ROI: +8%</p>
+  </div>
+  <h3>Recent Transactions</h3>
+  <table class="table">
+    <tr><th>Date</th><th>Coin</th><th>Amount</th><th>Status</th></tr>
+    <tr><td>2025-08-01</td><td>BTC</td><td>$500</td><td>Active</td></tr>
+    <tr><td>2025-08-02</td><td>ETH</td><td>$1200</td><td>Active</td></tr>
+  </table>
+</section>
+
+<!-- ==== CHART ==== -->
+<section id="chart">
+  <h2>Market Chart</h2>
+  <iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BTCUSDT&interval=1&theme=dark&style=8" style="width:100%;height:500px;border:none"></iframe>
+</section>
+
+<!-- ==== CONTACT ==== -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: info.cryptoinvestmgt@gmail.com</p>
+</section>
+
+<!-- ==== SIGNUP MODAL ==== -->
+<div class="modal" id="signupModal">
+  <div class="modal-content">
+    <h2>Signup</h2>
+    <form id="signupForm">
+      <input type="text" name="name" placeholder="Full Name" required><br><br>
+      <input type="email" name="email" placeholder="Email" required><br><br>
+      <input type="file" name="photo" accept="image/*"><br><br>
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==== LOGIN MODAL ==== -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <input type="email" placeholder="Email"><br><br>
+    <input type="password" placeholder="Password"><br><br>
+    <button>Login</button>
+  </div>
+</div>
+
+<!-- ==== WALLET MODAL ==== -->
+<div class="modal" id="walletModal">
+  <div class="modal-content">
+    <h2>Select Wallet</h2>
+    <p>BTC: 1A2b3C4d5E6f7G8h9I</p>
+    <p>ETH: 0x1234abcd5678efgh</p>
+    <button onclick="alert('Deposit Confirmed!')">Confirm Deposit</button>
+  </div>
+</div>
+
+<!-- ==== WHATSAPP FLOAT ==== -->
+<a class="whatsapp-float" href="https://wa.me/15089746676" target="_blank">💬</a>
+
+<!-- ==== SCRIPT ==== -->
+<script>
+// Modal open/close
+function openModal(id){document.getElementById(id).style.display='flex'}
+window.onclick=function(e){document.querySelectorAll('.modal').forEach(m=>{if(e.target==m)m.style.display='none'})}
+
+// Ticker from CoinGecko
+async function loadTicker(){
+  const res=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,ripple&vs_currencies=usd&include_24hr_change=true');
+  const data=await res.json();
+  const ticker=document.getElementById('ticker');
+  ticker.innerHTML='';
+  for(let coin in data){
+    let price=data[coin].usd.toFixed(2);
+    let change=data[coin].usd_24h_change.toFixed(2);
+    let color=change>=0?'lime':'red';
+    ticker.innerHTML+=`<span>${coin.toUpperCase()}: $${price} <span style="color:${color}">(${change}%)</span></span>`;
+  }
+}
+loadTicker();setInterval(loadTicker,30000);
+
+// Signup send to backend
+document.getElementById('signupForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  let formData=new FormData(this);
+  formData.append('adminEmail',ADMIN_EMAIL);
+  formData.append('adminWhatsapp',ADMIN_WHATSAPP);
+  fetch('/send-signup', {method:'POST',body:formData});
+  alert('Account created! Details sent to admin.');
+  document.getElementById('signupModal').style.display='none';
+});
+</script>
+<!-- Google Translate -->
+<div id="google_translate_element" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;"></div>
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,es,fr,de,it,pt,ru,ja,zh-CN,ar,hi',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
